@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Plan {
+  id              String         @id @default(cuid())
+  name            String
+  slug            String         @unique
+  monthlyPriceNgn Int
+  maxAssets       Int
+  allModules      Boolean        @default(false)
+  description     String         @default("")
+  subscriptions   Subscription[]
+}
+
+model Organization {
+  id           String         @id @default(cuid())
+  name         String
+  industry     String         @default("")
+  registerType String         @default("it")
+  customName   String         @default("")
+  prefix       String         @default("IT")
+  tagStart     Int            @default(1)
+  tagPadding   Int            @default(4)
+  createdAt    DateTime       @default(now())
+  users        User[]
+  assets       Asset[]
+  activities   Activity[]
+  subscription Subscription?
+}
+
+model User {
+  id             String        @id @default(cuid())
+  email          String        @unique
+  name           String
+  passwordHash   String
+  role           String        @default("USER")
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+}
+
+model Subscription {
+  id                 String       @id @default(cuid())
+  organizationId     String       @unique
+  organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  planId             String
+  plan               Plan         @relation(fields: [planId], references: [id])
+  status             String       @default("ACTIVE")
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  createdAt          DateTime     @default(now())
+}
+
+model Asset {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  assetTag       String
+  name           String
+  serial         String
+  type           String       @default("")
+  status         String       @default("Available")
+  assignedTo     String       @default("")
+  department     String       @default("")
+  subsidiary     String       @default("")
+  purchaseDate   String       @default("")
+  ram            String       @default("")
+  rom            String       @default("")
+  os             String       @default("")
+  processor      String       @default("")
+  generation     String       @default("")
+  notes          String       @default("")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([organizationId, serial])
+  @@unique([organizationId, assetTag])
+}
+
+model Activity {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  action         String
+  serial         String       @default("")
+  assetTag       String       @default("")
+  name           String       @default("")
+  assignedTo     String       @default("")
+  fromUser       String       @default("")
+  toUser         String       @default("")
+  createdAt      DateTime     @default(now())
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  org       String
+  module    String
+  notes     String   @default("")
+  createdAt DateTime @default(now())
+}

@@ -1,69 +1,99 @@
-import Image from "next/image";
+import Link from "next/link";
+import { saveLeadAction } from "@/actions/admin";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div>
+      <header className="sticky top-0 z-20 border-b border-line/60 bg-paper/85 backdrop-blur">
+        <div className="mx-auto flex h-16 w-[min(1120px,calc(100%-2rem))] items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 font-bold">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal text-white">A</span>
+            <span>Assetory<small className="block text-[0.68rem] uppercase tracking-wider text-muted">by GITSYSTEMNG</small></span>
+          </Link>
+          <nav className="hidden items-center gap-5 text-sm font-semibold text-muted md:flex">
+            <a href="#modules">Modules</a>
+            <a href="#pricing">Pricing</a>
+            <Link href="/login">Sign in</Link>
+            <Link href="/login" className="btn btn-primary">Launch console</Link>
+          </nav>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      <main>
+        <section className="mx-auto grid w-[min(1120px,calc(100%-2rem))] gap-10 py-16 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-teal">GITSYSTEMNG product</p>
+            <h1 className="max-w-[12ch] text-5xl font-extrabold tracking-tight md:text-6xl">One register. Monthly for every client.</h1>
+            <p className="mt-4 max-w-xl text-lg text-muted">Assetory is the operations console GITSYSTEMNG sells on a monthly subscription — IT, fleet, store, or facilities — with a super admin desk for billing.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/login" className="btn btn-primary">Sign in to console</Link>
+              <a href="#pricing" className="btn btn-ghost">Monthly plans</a>
+            </div>
+          </div>
+          <aside className="rounded-3xl bg-navy p-5 text-slate-200 shadow-2xl">
+            <div className="mb-4 grid grid-cols-3 gap-2">
+              {[["Assets","1,284"],["Assigned","931"],["MRR","₦1.2m"]].map(([l,v]) => (
+                <div key={l} className="rounded-xl border border-white/10 bg-white/5 p-3"><span className="text-xs text-slate-400">{l}</span><b className="block text-xl text-white">{v}</b></div>
+              ))}
+            </div>
+            <p className="text-sm text-slate-400">Super admin renews each client one month at a time. Org users only work while the period is active.</p>
+          </aside>
+        </section>
+
+        <section id="modules" className="mx-auto w-[min(1120px,calc(100%-2rem))] py-12">
+          <h2 className="text-3xl font-bold">Modules</h2>
+          <div className="mt-6 grid gap-3 md:grid-cols-4">
+            {[
+              ["IT Assets", "Laptops, serials, RAM, OS"],
+              ["Fleet Assets", "Vehicles, plate/VIN, off-road"],
+              ["Operations Store", "SKU, issue, return, bins"],
+              ["Facilities", "Plant, custodians, service"],
+            ].map(([t, d]) => (
+              <article key={t} className="card"><h3 className="font-bold">{t}</h3><p className="mt-2 text-sm text-muted">{d}</p></article>
+            ))}
+          </div>
+        </section>
+
+        <section id="pricing" className="mx-auto w-[min(1120px,calc(100%-2rem))] py-12">
+          <h2 className="text-3xl font-bold">Monthly subscriptions</h2>
+          <p className="mt-2 text-muted">GITSYSTEMNG super admin activates and renews each organisation every month.</p>
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            <article className="card"><h3 className="font-bold">Starter</h3><p className="mt-2 text-3xl font-bold">₦45,000<span className="text-base font-semibold text-muted"> / month</span></p><p className="mt-2 text-sm text-muted">One module, 500 assets.</p></article>
+            <article className="card border-teal shadow-lg"><h3 className="font-bold">Operations</h3><p className="mt-2 text-3xl font-bold">₦95,000<span className="text-base font-semibold text-muted"> / month</span></p><p className="mt-2 text-sm text-muted">All modules, unlimited assets.</p></article>
+            <article className="card"><h3 className="font-bold">Enterprise</h3><p className="mt-2 text-3xl font-bold">Custom</p><p className="mt-2 text-sm text-muted">SLA, branches, private hosting.</p></article>
+          </div>
+        </section>
+
+        <section className="mx-auto w-[min(1120px,calc(100%-2rem))] py-12">
+          <div className="grid gap-8 rounded-3xl bg-navy p-8 text-white md:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal2">Sales</p>
+              <h2 className="mt-2 text-3xl font-bold">Request a workspace</h2>
+              <p className="mt-3 text-slate-300">Leads land in the super admin desk.</p>
+            </div>
+            <form action={saveLeadAction} className="grid gap-3 md:grid-cols-2">
+              <label className="field text-slate-300">Name<input name="name" required className="bg-[#102033] text-white" /></label>
+              <label className="field text-slate-300">Email<input name="email" type="email" required className="bg-[#102033] text-white" /></label>
+              <label className="field text-slate-300">Organisation<input name="org" required className="bg-[#102033] text-white" /></label>
+              <label className="field text-slate-300">Module
+                <select name="module" className="bg-[#102033] text-white">
+                  <option>IT Assets</option>
+                  <option>Fleet Assets</option>
+                  <option>Operations Store</option>
+                  <option>Facilities</option>
+                  <option>All modules</option>
+                </select>
+              </label>
+              <label className="field text-slate-300 md:col-span-2">Notes<textarea name="notes" rows={3} className="bg-[#102033] text-white" /></label>
+              <button className="btn btn-primary justify-self-start" type="submit">Send request</button>
+            </form>
+          </div>
+        </section>
       </main>
+      <footer className="mx-auto flex w-[min(1120px,calc(100%-2rem))] justify-between py-8 text-sm text-muted">
+        <span>Assetory · a GITSYSTEMNG product</span>
+        <span>Monthly billing · super admin controlled</span>
+      </footer>
     </div>
   );
 }

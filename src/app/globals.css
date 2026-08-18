@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #071525;
+  --color-ink: #0f172a;
+  --color-muted: #5b6b80;
+  --color-line: #dbe3ee;
+  --color-paper: #f4f7fb;
+  --color-teal: #0e7c7b;
+  --color-teal2: #14b8a6;
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-plex);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html, body { min-height: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.7rem;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary { background: var(--color-teal); color: #fff; }
+.btn-dark { background: var(--color-navy); color: #fff; }
+.btn-ghost { background: #fff; color: var(--color-ink); border: 1px solid var(--color-line); }
+.btn-danger { background: #dc2626; color: #fff; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; font-weight: 600; color: var(--color-muted); }
+.field input, .field select, .field textarea {
+  border: 1px solid var(--color-line);
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--color-ink);
+  background: #fff;
+}
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: 1rem; padding: 1.1rem; }
+.status { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; }
+.status-Available { background: #ecfdf5; color: #059669; }
+.status-Assigned { background: #eff6ff; color: #2563eb; }
+.status-Faulty { background: #fef2f2; color: #dc2626; }
+.status-ACTIVE, .status-TRIALING { background: #ecfdf5; color: #059669; }
+.status-PAST_DUE { background: #fff7ed; color: #c2410c; }
+.status-CANCELED { background: #f1f5f9; color: #475569; }
